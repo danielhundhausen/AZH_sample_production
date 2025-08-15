@@ -1,0 +1,60 @@
+Requirements      = ( OpSysAndVer == "CentOS7" )
+# Request_GPUs    = 1
+universe          = vanilla
+# Running in local mode with 4 cpu slots
+request_cpus      = 4 
+# notification    = Error
+initialdir        = /nfs/dust/cms/user/hundhad/private_AZHToLLTT_production
+output            = condor_logs/$(MA)_$(MH).o$(ClusterId).$(Process)
+error             = condor_logs/$(MA)_$(MH).e$(ClusterId).$(Process)
+log               = condor_logs/$(MA)_$(MH).$(Cluster).log
+# Requesting CPU and DISK Memory - default +RequestRuntime of 3h stays unaltered
+# getenv          = True
+RequestMemory     = 8G
+RequestDisk       = 4G
++RequestRuntime   = 64800
+JobBatchName      = AZHProd-750-600
+executable        = /nfs/dust/cms/user/hundhad/private_AZHToLLTT_production/run_generation.sh
+arguments         = 750 600 450
+queue 25
+
+# TB2
+# 450-330: gridpacked
+# 600-500: gridpacked
+# 650_450: production submitted
+# 750-330: gridpacked
+# 750-600: production submitted
+# 800-400: gridpacked
+# 850-500: production submitted
+# 900-500: gridpacked
+# 900-700: gridpacked
+# 1000-400: gridpacked
+# 1000_600: gridpacked
+# 1100_500: gridpacked
+# 1100-700: gridpacked
+# 1200-330: gridpacked
+# 1200_400: gridpacked
+# 1300-600: gridpacked
+# 1300-400: gridpacked
+
+# TB1
+# 450-330: ntuplized
+# 600-500: ntuplized - 
+# 650_450: ntuplized
+# 750-330: ntuplized
+# 750-600: ntuplized
+# 800-400: ntuplized - 
+# 850-500: ntuplized - 
+# 900-500: ntuplized
+# 900-700: ntuplized
+# 1000-400: ntuplized
+# 1000_600: ntuplized
+# 1100_500: ntuplized
+# 1100-700: ntuplized
+# 1200-330: ntuplized
+# 1200_400: ntuplized
+# 1300-600: ntuplized
+# 1300-400: ntuplized
+#
+# 750_600.root
+# 900_500.root
